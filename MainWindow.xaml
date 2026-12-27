@@ -5,8 +5,96 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:C968Project"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Main Form - Parts and Products Inventory" Height="640" Width="1000"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
 
+        <Label Grid.Row="0" Content="Johnson Inventory Control System" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <GroupBox Grid.Column="0" Header="Parts" Padding="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="Search by Part ID or name:" VerticalAlignment="Center" Margin="0,0,0,0"/>
+                        <TextBox x:Name="PartSearchBox" Width="200" VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown" Tag="part"/>
+                        <Button Content="Search" Width="70" Margin="6,0,0,0" Click="PartSearchButton_Click"/>
+                        <Button Content="Show All" Width="70" Margin="6,0,0,0" Click="ClearSearch_Click" Tag="part"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="PartsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False"
+                              SelectionMode="Single" SelectionUnit="FullRow" MouseDoubleClick="PartsGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Part ID" Binding="{Binding PartID}" Width="70"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Inv" Binding="{Binding InStock}" Width="55"/>
+                            <DataGridTextColumn Header="Price" Binding="{Binding Price, StringFormat={}{0:C}}" Width="90"/>
+                            <DataGridTextColumn Header="Min" Binding="{Binding Min}" Width="55"/>
+                            <DataGridTextColumn Header="Max" Binding="{Binding Max}" Width="55"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Add" Width="85" Margin="0,0,6,0" Click="AddPartButton_Click"/>
+                        <Button Content="Modify" Width="85" Margin="0,0,6,0" Click="ModifyPartButton_Click"/>
+                        <Button Content="Delete" Width="85" Click="DeletePartButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="2" Header="Products" Padding="6">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                        <TextBlock Text="Search by Product ID or name:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBox x:Name="ProductSearchBox" Width="200" VerticalContentAlignment="Center" KeyDown="SearchBox_KeyDown" Tag="product"/>
+                        <Button Content="Search" Width="70" Margin="6,0,0,0" Click="ProductSearchButton_Click"/>
+                        <Button Content="Show All" Width="70" Margin="6,0,0,0" Click="ClearSearch_Click" Tag="product"/>
+                    </StackPanel>
+
+                    <DataGrid x:Name="ProductsGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserDeleteRows="False" SelectionMode="Single"
+                              SelectionUnit="FullRow" MouseDoubleClick="ProductsGrid_MouseDoubleClick">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Product ID" Binding="{Binding ProductID}" Width="85"/>
+                            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Inv" Binding="{Binding InStock}" Width="55"/>
+                            <DataGridTextColumn Header="Price" Binding="Binding Price, StringFormat={}{0:C}}" Width="90"/>
+                            <DataGridTextColumn Header="Min" Binding="{Binding Min}" Width="55"/>
+                            <DataGridTextColumn Header="Max" Binding="{Binding Max}" Width="55"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                        <Button Content="Add" Width="85" Margin="0,0,6,0" Click="AddProductButton_Click"/>
+                        <Button Content="Modify" Width="85" Margin="0,0,6,0" Click="ModifyProductButton_Click"/>
+                        <Button Content="Delete" Width="85" Click="DeleteProductButton_Click"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </Grid>
+
+        <Button Grid.Row="2" Content="Exit" Width="110" Height="30" HorizontalAlignment="Center" Margin="0,10,0,0" Click="ExitButton_Click"/>
     </Grid>
+
 </Window>
