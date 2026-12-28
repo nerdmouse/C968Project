@@ -31,7 +31,7 @@ namespace C968Project
                 SourceTextBox.Text = outPart.CompanyName;
             }
 
-            SourceLabel.Content = (bool)(InHouseRadio.IsChecked = true) ? "Machine ID" : "Company Name";
+            SourceLabel.Content = (bool)(InHouseRadio.IsChecked == true) ? "Machine ID" : "Company Name";
             _loaded = true;
             NameTextBox.Focus();
         }
