@@ -24,37 +24,44 @@
         </Grid.RowDefinitions>
 
         <Label Grid.Row="0" Grid.ColumnSpan="2" Content="Add Part"
-               FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
-
-        <Label Grid.Row="1" Content="ID" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="1" Grid.Column="1" x:Name="IdTextBox" IsReadOnly="True"
-                 Background="#EEEEEE" Margin="0,3"/>
-
-        <Label Grid.Row="2" Content="Name" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="2" Grid.Column="1" x:Name="NameTextBox" Margin="0,3"/>
-
-        <Label Grid.Row="3" Content="Inv" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="3" Grid.Column="1" x:Name="InvTextBox" Text="0" Margin="0,3"/>
-
-        <Label Grid.Row="4" Content="Price" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="4" Grid.Column="1" x:Name="PriceTextBox" Text="0" Margin="0,3"/>
-
-        <Label Grid.Row="5" Content="Max" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="5" Grid.Column="1" x:Name="MaxTextBox" Text="0" Margin="0,3"/>
-
-        <Label Grid.Row="6" Content="Min" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="6" Grid.Column="1" x:Name="MinTextBox" Text="0" Margin="0,3"/>
-
-        <Label Grid.Row="7" Content="Part Type" VerticalAlignment="Center"/>
-        <StackPanel Grid.Row="7" Grid.Column="1" Orientation="Horizontal" Margin="0,6">
+               FontSize="18" FontWeight="Bold" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Margin="0,6">
             <RadioButton x:Name="InHouseRadio" Content="In-House" VerticalAlignment="Center"
                          Checked="SourceTypeChanged"/>
             <RadioButton x:Name="OutsourcedRadio" Content="Outsourced" Margin="24,0,0,0"
                          VerticalAlignment="Center" Checked="SourceTypeChanged"/>
         </StackPanel>
 
-        <Label Grid.Row="8" x:Name="SourceLabel" Content="Machine ID" VerticalAlignment="Center"/>
-        <TextBox Grid.Row="8" Grid.Column="1" x:Name="SourceTextBox" Margin="0,3"/>
+        <Label Grid.Row="1" Content="ID" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="IdTextBox" IsReadOnly="True"
+                 Background="#EEEEEE" Margin="0,3"/>
+
+        <Label Grid.Row="2" Content="Name" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        <TextBox Grid.Row="2" Grid.Column="1" x:Name="NameTextBox" Margin="0,3"/>
+
+        <Label Grid.Row="3" Content="Inv" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="InvTextBox" Text="0" Margin="0,3"/>
+
+        <Label Grid.Row="4" Content="Price" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="PriceTextBox" Text="0" Margin="0,3"/>
+
+        <Grid Grid.Row="5" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="24"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Label Grid.Row="5" Grid.Column="0" Content="Max" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+            <TextBox Grid.Row="5" Grid.Column="1" x:Name="MaxTextBox" Text="0" Margin="0,3"/>
+
+            <Label Grid.Row="6" Grid.Column="3" Content="Min" VerticalAlignment="Center"/>
+            <TextBox Grid.Row="6" Grid.Column="4" x:Name="MinTextBox" Text="0" Margin="0,3"/>
+        </Grid>
+
+        <Label Grid.Row="7" x:Name="SourceLabel" Content="Machine ID" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+        <TextBox Grid.Row="7" Grid.Column="1" x:Name="SourceTextBox" Margin="0,3"/>
 
         <StackPanel Grid.Row="10" Grid.ColumnSpan="2" Orientation="Horizontal"
                     HorizontalAlignment="Right" Margin="0,12,0,0">
