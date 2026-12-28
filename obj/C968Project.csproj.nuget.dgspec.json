@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "c:\\Users\\nerdmouse\\C968Project\\C968Project.csproj": {}
+    "C:\\Users\\nerdmouse\\C968Project\\C968Project.csproj": {}
   },
   "projects": {
-    "c:\\Users\\nerdmouse\\C968Project\\C968Project.csproj": {
+    "C:\\Users\\nerdmouse\\C968Project\\C968Project.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "c:\\Users\\nerdmouse\\C968Project\\C968Project.csproj",
+        "projectUniqueName": "C:\\Users\\nerdmouse\\C968Project\\C968Project.csproj",
         "projectName": "C968Project",
-        "projectPath": "c:\\Users\\nerdmouse\\C968Project\\C968Project.csproj",
+        "projectPath": "C:\\Users\\nerdmouse\\C968Project\\C968Project.csproj",
         "packagesPath": "C:\\Users\\nerdmouse\\.nuget\\packages\\",
-        "outputPath": "c:\\Users\\nerdmouse\\C968Project\\obj\\",
+        "outputPath": "C:\\Users\\nerdmouse\\C968Project\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

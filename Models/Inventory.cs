@@ -171,6 +171,19 @@ namespace C968Project.Models
             return _allParts.Where(p => p.Name.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0 || (byId && p.PartID == id)).ToList();
         }
 
+        public static List<Product> SearchProducts(string? keyword)
+        {
+            keyword = (keyword ?? string.Empty).Trim();
+            if (keyword.Length == 0)
+            {
+                return _products.ToList();
+            }
+
+            bool byId = int.TryParse(keyword, out int id);
+            return _products.Where(p => p.Name.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0
+                                        || (byId && p.ProductID == id)).ToList();
+        }
+
         public static bool IsPartAssociated(int partId) => Products.Any(p => p.LookupAssociatedPart(partId) != null);
 
         public static List<Product> ProductsUsingPart(int partId) => Products.Where(p => p.LookupAssociatedPart(partId) != null).ToList();

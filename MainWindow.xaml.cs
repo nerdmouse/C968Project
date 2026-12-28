@@ -3,11 +3,12 @@ using System.Windows;
 using System.Windows.Input;
 using C968Project.Models;
 
-namespace C968Project.MainWindow
+namespace C968Project
 {
     public partial class MainWindow : Window
     {
         /*
+         * 
         */
         private readonly BindingList<Part> _partsInView = new BindingList<Part>();
         private readonly BindingList<Product> _productsInView = new BindingList<Product>();
@@ -19,16 +20,10 @@ namespace C968Project.MainWindow
             PartsGrid.ItemsSource = _partsInView;
             ProductsGrid.ItemsSource = _productsInView;
 
-            // Adds base data
             Inventory.SeedData();
 
             RefreshPartsView();
             RefreshProductsView();
-        }
-
-        private void InitializeComponent()
-        {
-            throw new NotImplementedException();
         }
 
         private void AddPartButton_Click(object sender, RoutedEventArgs e)
@@ -95,8 +90,7 @@ namespace C968Project.MainWindow
                 var owners = Inventory.ProductsUsingPart(part.PartID);
                 string names = string.Join(", ", owners.ConvertAll(p => $"{p.ProductID} ({p.Name})"));
                 Validators.Fail(this, $"Part {part.PartID} ({part.Name}) is associated with product(s): {names}.\n\n" +
-                "Remove it from those products before deleting the part.");
-
+                    "Remove it from those products before deleting the part.");
                 return;
             }
 
@@ -115,7 +109,9 @@ namespace C968Project.MainWindow
                 return;
             }
 
-            if (!Validators.Confirm(this, $"Delete product {product.ProductID} ({product.Name})?\n\n" + "Its parts will stay in the parts list.")) return;
+            if (!Validators.Confirm(this, $"Delete product {product.ProductID} ({product.Name})?\n\n" +
+                    "Its parts will stay in the parts list."))
+                return;
 
             Inventory.RemoveProduct(product.ProductID);
             RefreshProductsView();
@@ -130,8 +126,14 @@ namespace C968Project.MainWindow
             {
                 return;
             }
-            if ((sender as System.Windows.Controls.TextBox)?.Tag as string == "part") RefreshPartsView();
-            else RefreshProductsView();
+            if ((sender as System.Windows.Controls.TextBox)?.Tag as string == "part")
+            {
+                RefreshPartsView();
+            }
+            else
+            {
+                RefreshProductsView();
+            }
         }
 
         private void ClearSearch_Click(object sender, RoutedEventArgs e)
@@ -152,9 +154,21 @@ namespace C968Project.MainWindow
         {
             _partsInView.RaiseListChangedEvents = false;
             _partsInView.Clear();
-            foreach (Part p in Inventory.SearchParts(PartSearchBox.Text)) _partsInView.Add(p);
+            foreach (Part p in Inventory.SearchParts(PartSearchBox.Text))
+            {
+                _partsInView.Add(p);
+            }
             _partsInView.RaiseListChangedEvents = true;
             _partsInView.ResetBindings();
+        }
+
+        private void RefreshProductsView()
+        {
+            _productsInView.RaiseListChangedEvents = false;
+            _productsInView.Clear();
+            foreach (Product p in Inventory.SearchProducts(ProductSearchBox.Text)) _productsInView.Add(p);
+            _productsInView.RaiseListChangedEvents = true;
+            _productsInView.ResetBindings();
         }
 
         private void PartsGrid_MouseDoubleClick(object sender, MouseButtonEventArgs e)
@@ -172,8 +186,6 @@ namespace C968Project.MainWindow
                 ModifyProductButton_Click(sender, new RoutedEventArgs());
             }
         }
-
         private void ExitButton_Click(object sender, RoutedEventArgs e) => Application.Current.Shutdown();
-        
     }
 }

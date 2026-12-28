@@ -4,7 +4,15 @@ C:\Users\nerdmouse\C968Project\bin\Debug\net11.0-windows\C968Project.runtimeconf
 C:\Users\nerdmouse\C968Project\bin\Debug\net11.0-windows\C968Project.runtimeconfig.dev.json
 C:\Users\nerdmouse\C968Project\bin\Debug\net11.0-windows\C968Project.dll
 C:\Users\nerdmouse\C968Project\bin\Debug\net11.0-windows\C968Project.pdb
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyPartFormWindow.baml
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyProductFormWindow.baml
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\PartFormWindow.baml
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ProductFormWindow.baml
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\MainWindow.g.cs
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyPartFormWindow.g.cs
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyProductFormWindow.g.cs
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\PartFormWindow.g.cs
+C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ProductFormWindow.g.cs
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\App.g.cs
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\C968Project_MarkupCompile.cache
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\C968Project_MarkupCompile.lref
@@ -21,11 +29,3 @@ C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\C968Project.pdb
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\C968Project.genruntimeconfig.cache
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ref\C968Project.dll
 C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\C968Proj.AAF5CCB6.Up2Date
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyPartFormWindow.baml
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyProductFormWindow.baml
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\PartFormWindow.baml
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ProductFormWindow.baml
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyPartFormWindow.g.cs
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ModifyProductFormWindow.g.cs
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\PartFormWindow.g.cs
-C:\Users\nerdmouse\C968Project\obj\Debug\net11.0-windows\ProductFormWindow.g.cs
