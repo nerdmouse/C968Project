@@ -131,7 +131,7 @@ namespace C968Project {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/C968Project;component/partformwindow.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/C968Project;V1.0.0.0;component/partformwindow.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\PartFormWindow.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);
